@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --brand: 79 70 229; --accent: 245 158 11; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200; @apply font-sans; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-slate-900 dark:text-white; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition focus-visible:outline disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn relative overflow-hidden bg-brand text-white shadow-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/30 active:translate-y-0; }
+  .btn-primary::after { content: ''; @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/25 opacity-0; transform: translateX(-120%) skewX(-20deg); }
+  .btn-primary:hover::after { @apply opacity-100; animation: shine .8s ease-out; }
+  .btn-outline { @apply btn hover:-translate-y-0.5 border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 dark:border-slate-700 dark:bg-slate-900 dark:text-white; }
+  .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .section { @apply py-16 sm:py-20; }
+  .eyebrow { @apply mb-3 text-sm font-semibold uppercase tracking-wider text-brand; }
+  .table-th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .table-td { @apply px-4 py-3 text-sm; }
+}
+
+@layer utilities {
+  .text-gradient { @apply bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent; }
+  .bg-animated { background-size: 200% 200%; animation: gradientShift 12s ease infinite; }
+}
+@keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
